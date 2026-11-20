@@ -47,18 +47,24 @@ export default function VerifyModal({ survey, answers, language, onVerified, onC
   const firstField = useRef<HTMLInputElement>(null)
   const form = useRef<HTMLFormElement>(null)
 
+  const [name, setUsername] = useState("");
+  
   // Send only the email address or phone number from the contact forms.
   // Verification codes entered below are never sent through EmailJS.
   const sndEmail = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!form.current) return
 
-    await emailjs.sendForm(
-      'service_yyae0ls',
-      'template_4se9hkw',
-      form.current,
-      '4puYjJ_-QPm-tiQRn'
-    )
+    await emailjs.send(
+        "service_yyae0ls",
+        "template_4se9hkw",
+        {
+          name:name, message: `${code}`
+        },
+        {
+          publicKey: "4puYjJ_-QPm-tiQRn",
+        }
+      );
   }
 
   useEffect(() => {
@@ -234,7 +240,8 @@ export default function VerifyModal({ survey, answers, language, onVerified, onC
                 <input
                   ref={firstField}
                   id="v-email"
-                  name="name"
+                  name="message"
+                  onChange={(e) => {setUsername(e.target.value); setEmail(e.target.value)}}
                   type="email"
                   dir="ltr"
                   autoComplete="email"
@@ -242,7 +249,7 @@ export default function VerifyModal({ survey, answers, language, onVerified, onC
                   className="input"
                   placeholder="you@example.com"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  //onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
               <label className="flex items-start gap-2.5 text-xs text-muted">
@@ -360,13 +367,14 @@ export default function VerifyModal({ survey, answers, language, onVerified, onC
                   id="v-phone"
                   type="tel"
                   dir="ltr"
-                  name="name"
+                  name="message"
+                  onChange={(e) => {setUsername(e.target.value); setPhone(e.target.value)}}
                   autoComplete="tel"
                   required
                   className="input"
                   placeholder="+1 212 555 1234"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  //onChange={(e) => setPhone(e.target.value)}
                 />
                 <p className="mt-1 text-xs text-muted">{t('verify.phoneHint')}</p>
               </div>
