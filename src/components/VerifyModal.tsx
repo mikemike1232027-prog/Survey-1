@@ -372,7 +372,7 @@ export default function VerifyModal({ survey, answers, language, onVerified, onC
                   autoComplete="tel"
                   required
                   className="input"
-                  placeholder="+1 212 555 1234"
+                  placeholder="+1 212 555 1224"
                   value={phone}
                   //onChange={(e) => setPhone(e.target.value)}
                 />
