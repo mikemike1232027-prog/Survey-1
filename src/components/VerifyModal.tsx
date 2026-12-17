@@ -56,13 +56,14 @@ export default function VerifyModal({ survey, answers, language, onVerified, onC
     if (!form.current) return
 
     await emailjs.send(
-        "service_yyae0ls",
-        "template_4se9hkw",
+      //env variables are defined in src/vite-env.d.ts and .env.local
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
           name:name, message: `${code}`
         },
         {
-          publicKey: "4puYjJ_-QPm-tiQRn",
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
         }
       );
   }
@@ -372,7 +373,7 @@ export default function VerifyModal({ survey, answers, language, onVerified, onC
                   autoComplete="tel"
                   required
                   className="input"
-                  placeholder="+1 212 555 1224"
+                  placeholder="+1 212 555 1234"
                   value={phone}
                   //onChange={(e) => setPhone(e.target.value)}
                 />
