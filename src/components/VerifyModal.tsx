@@ -375,8 +375,9 @@ export default function VerifyModal({ survey, answers, language, onVerified, onC
                   className="input"
                   placeholder="+1 212 555 1234"
                   value={phone}
-                  //onChange={(e) => setPhone(e.target.value)}
+                  // trAYYY  onChange={(e) => setPhone(e.target.value)}
                 />
+                
                 <p className="mt-1 text-xs text-muted">{t('verify.phoneHint')}</p>
               </div>
               {errKey && <ErrorNote message={t(errKey)} />}
